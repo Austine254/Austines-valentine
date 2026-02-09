@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💘</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    overflow: hidden;
+    position: relative;
+    text-align: center;
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 1.2rem;
+    color: #fff;
+    opacity: 0.7;
+    animation: float 6s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0.7; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 30px 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    width: 90%;
+    max-width: 400px;
+    z-index: 10;
+    position: relative;
+  }
+
+  h1 {
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    color: #fff;
+  }
+
+  button {
+    padding: 15px 25px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    touch-action: manipulation;
+    transition: transform 0.2s ease;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+  }
+
+  #yesBtn { background: #28a745; color: white; }
+  #noBtn { background: #dc3545; color: white; position: absolute; touch-action: none; }
+  #contractBtn {
+    display: none;
+    background: #ff69b4;
+    color: white;
+    font-weight: bold;
+    position: relative;
+    animation: bounce 1s infinite alternate;
+  }
+
+  @keyframes bounce {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-15px); }
+  }
+
+  #message {
+    display: none;
+    font-size: 1.2rem;
+    color: #fff;
+    margin-top: 20px;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 500px) {
+    h1 { font-size: 1.5rem; }
+    button { font-size: 1rem; padding: 12px 20px; }
+    #message { font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Will you be my Valentine? 💘</h1>
+  <button id="yesBtn">Yes 💖</button>
+  <button id="noBtn">No 💔</button>
+  <button id="contractBtn">Click to Accept Your Forever Contract 💌</button>
+  <div id="message"></div>
+</div>
+
+<!-- Confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const contractBtn = document.getElementById("contractBtn");
+const message = document.getElementById("message");
+
+// No button runs away
+function moveNoBtn() {
+  const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+  const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+noBtn.addEventListener("mouseover", moveNoBtn);
+noBtn.addEventListener("touchstart", moveNoBtn);
+
+// Floating hearts
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.fontSize = (10 + Math.random() * 20) + 'px';
+  heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+  heart.innerHTML = '❤️';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 8000);
+}
+setInterval(createHeart, 500);
+
+// Confetti
+function confettiLoop() {
+  confetti({
+    particleCount: 3,
+    angle: Math.random() * 60 + 60,
+    spread: 60,
+    origin: { y: 0.6 },
+    colors: ['#ff0a54','#ff477e','#ff7096','#ff85a1','#fbb1b9']
+  });
+  requestAnimationFrame(confettiLoop);
+}
+
+// Yes button click → show contract button
+yesBtn.addEventListener("click", () => {
+  yesBtn.style.display = 'none';
+  noBtn.style.display = 'none';
+  contractBtn.style.display = 'inline-block';
+});
+
+// Contract button click → show final message
+contractBtn.addEventListener("click", () => {
+  contractBtn.style.display = 'none';
+  message.style.display = 'block';
+  message.innerHTML = `
+    <p>🥰 You’ve officially signed your heart to me!</p>
+    <p> <strong>My Valentine till forever 💖</strong></p>
+    <p>Every beat of my heart is yours </p>
+    <p>Much love from your tech guy, Austine  holding the key to your heart </p>
+    <p>Do me a favour and listen to Unanifaa by iyanii </p>
+
+  `;
+  confettiLoop();
+});
+</script>
+</body>
+</html>
